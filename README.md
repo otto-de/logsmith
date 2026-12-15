@@ -122,6 +122,7 @@ To install the latest stable version via homebrew use:
 
 ```
 brew tap redvox/logsmith
+brew trust redvox/logsmith
 brew install logsmith
 ```
 
