@@ -1,7 +1,7 @@
 # -*- mode: python ; coding: utf-8 -*-
 import sys
 
-from PyInstaller.building.api import EXE, PYZ
+from PyInstaller.building.api import COLLECT, EXE, PYZ
 from PyInstaller.building.build_main import Analysis
 from PyInstaller.building.osx import BUNDLE
 
@@ -41,9 +41,7 @@ pyz = PYZ(a.pure, a.zipped_data,
 if sys.platform == 'darwin':
     exe = EXE(pyz,
               a.scripts,
-              a.binaries,
-              a.zipfiles,
-              a.datas,
+              exclude_binaries=True,
               name=app_name,
               debug=False,
               strip=False,
@@ -51,7 +49,14 @@ if sys.platform == 'darwin':
               runtime_tmpdir=None,
               console=True,
               icon='assets/app_icon.png')
-    app = BUNDLE(exe,
+    coll = COLLECT(exe,
+                   a.binaries,
+                   a.zipfiles,
+                   a.datas,
+                   strip=False,
+                   upx=True,
+                   name=app_name)
+    app = BUNDLE(coll,
                  name=app_name + '.app',
                  info_plist={
                      'NSHighResolutionCapable': 'True',

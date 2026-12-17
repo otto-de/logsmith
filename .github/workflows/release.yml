@@ -152,7 +152,7 @@ jobs:
         run: |
           uv run --frozen -m PyInstaller ./logsmith.spec
           ls -la ./dist
-          zip -r "${{ env.PACKAGE_NAME }}" ./dist/logsmith.app
+          zip -ry "${{ env.PACKAGE_NAME }}" ./dist/logsmith.app
 
       - name: Release
         run: |
